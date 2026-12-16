@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project History</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <h1><svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#215f55"/><g stroke="white" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M9 8v16M15 10h8m-8 6h5m-5 6h8"/><circle cx="9" cy="16" r="2" fill="#215f55"/></g></svg>Project History</h1>
+  <nav><button data-page="board" data-icon="board" data-t="board"></button><button data-page="widgets" data-icon="grid" data-t="widgets"></button><button data-page="settings" data-icon="settings" data-t="settings"></button></nav>
+  <button id="demo" data-icon="play"></button>
+</div></header>
+<main class="wrap">
+  <div id="banner" hidden data-t="demoHint"></div>
+  <p id="error" role="alert" hidden></p>
+  <section id="board" hidden>
+    <div class="toolbar">
+      <label class="search"><span data-icon="search"></span><input id="search" type="search" data-placeholder="search" autocomplete="off"></label>
+      <select id="projects" data-label="project"></select>
+      <button id="important" data-icon="star" data-t="important" aria-pressed="false"></button>
+      <button class="primary" data-add="todo" data-icon="plus" data-t="add"></button>
+    </div>
+    <div id="columns"></div>
+    <div id="footer"></div>
+  </section>
+  <section id="settings" class="page" hidden>
+    <h2 data-t="settings"></h2>
+    <article><label><span data-t="language"></span><select id="language"></select></label></article>
+    <article><h3 data-t="backup"></h3><p data-t="compat"></p>
+      <button id="download" data-icon="download" data-t="download"></button>
+      <label id="drop"><strong data-t="restore"></strong><input type="file" id="file" accept=".json,application/json"></label>
+    </article>
+    <article><label class="check"><input id="private" type="checkbox"><span data-t="private"></span></label><p data-t="privacy"></p></article>
+    <div class="bottom"><span id="version"></span><a href="https://buymeacoffee.com/buuuudzik" target="_blank" rel="noopener noreferrer">☕ Buy me a coffee</a></div>
+  </section>
+  <section id="widgets" class="page" hidden>
+    <h2 data-t="widgets"></h2>
+    <article><h3 data-t="install"></h3><p data-t="installHint"></p>
+      <button id="install" data-t="install" data-icon="download"></button>
+      <button id="check" data-t="check"></button><p id="widgetStatus"></p>
+      <code>project_history:</code>
+      <p data-t="resource"></p><code id="resource"></code>
+    </article>
+    <article><h3 data-t="configure"></h3><label><span data-t="project"></span><select id="widgetProject"></select></label>
+      <div id="preview"></div><pre id="yaml"></pre><button id="copyYaml" data-icon="link" data-t="copyYaml"></button>
+    </article>
+  </section>
+</main>
+<dialog id="editor">
+  <form id="form">
+    <div class="dialogHead"><h2 id="editorTitle"></h2><button type="button" class="square" id="close" data-icon="x" data-label="cancel"></button></div>
+    <div class="pair"><label><span data-t="type"></span><select name="type"></select></label>
+      <label><span data-t="project"></span><input name="project" list="projectList" maxlength="120"></label></div>
+    <datalist id="projectList"></datalist>
+    <label><span data-t="subject"></span><input name="subject" required maxlength="1000"></label>
+    <label><span data-t="description"></span><textarea rows="4" name="description" maxlength="100000"></textarea></label>
+    <div class="pair"><label><span data-t="tools"></span><input name="tools" maxlength="5000"></label>
+      <label><span data-t="duration"></span><input type="number" min="0" step="any" name="duration"></label></div>
+    <div class="pair dates" id="dates"></div>
+    <label class="check"><input type="checkbox" name="veryImportant"><span data-t="important"></span></label>
+    <div id="links"></div>
+    <button id="addLink" type="button" data-icon="plus" data-t="addLink"></button>
+    <p id="formError" role="alert" hidden></p>
+    <div class="actions">
+      <button type="button" class="square danger" id="delete" data-label="delete" data-icon="trash"></button>
+      <button type="button" class="square" id="permalink" data-label="copy" data-icon="link"></button>
+      <button type="button" id="done" data-icon="check" data-t="done"></button>
+      <button type="button" id="cancel" data-t="cancel"></button>
+      <button class="primary" id="save" data-t="save"></button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
